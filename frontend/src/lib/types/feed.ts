@@ -23,6 +23,7 @@ export interface StatsResponse {
   count: number;
   totalDurationInMinutes: number;
   averageInMinutes: number;
+  cumulativeDurationInMinutes: number;
 }
 
 export interface SessionRow {

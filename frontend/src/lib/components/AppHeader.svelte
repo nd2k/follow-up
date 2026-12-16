@@ -56,6 +56,7 @@
         <div class="dropdown">
             <button onclick={goToBabies}>Gérer les bébés</button>
             <button onclick={() => { closeMenu(); goto("/calendar"); }}>Calendrier</button>
+            <button onclick={() => { closeMenu(); goto("/stock"); }}>Stock</button>
             <button onclick={() => theme.toggleTheme()}>{themeLabel(theme.themeChoice)}</button>
             <button class="danger" onclick={handleLogout}>Se déconnecter</button>
         </div>

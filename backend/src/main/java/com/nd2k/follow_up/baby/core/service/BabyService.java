@@ -29,7 +29,17 @@ public class BabyService implements CreateBabyUseCase,
 
     @Override
     public Baby create(String name, LocalDate birthDate, Long creatorUserId, int size) {
-        return null;
+        // For now, ignore the size parameter and create a simple baby
+        // The creatorUserId is used to establish the user-baby relationship
+        Baby baby = Baby.create(name, birthDate);
+        Baby savedBaby = babyRepositoryPort.save(baby);
+        
+        // Link the creator user to this baby
+        if (creatorUserId != null && savedBaby.getId() != null) {
+            babyAccessRepositoryPort.link(creatorUserId, savedBaby.getId());
+        }
+        
+        return savedBaby;
     }
 
     @Override
