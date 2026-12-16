@@ -23,7 +23,7 @@ public class BabyAccessRepositoryAdapter implements BabyAccessRepositoryPort {
 
     @Override
     public void link(Long userId, Long babyId) {
-
+        userBabyJpaRepository.save(new UserBabyEntity(userId, babyId));
     }
 
     @Override

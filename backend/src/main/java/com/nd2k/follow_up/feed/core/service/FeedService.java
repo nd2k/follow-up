@@ -97,7 +97,13 @@ public class FeedService implements StartFeedEntryUseCase,
         long totalSeconds = feedsOfDay.stream().mapToLong(Feed::totalDurationInSeconds).sum();
         long totalMinutes = Math.round(totalSeconds / 60.0);
         long averageInMinutes = count > 0 ? Math.round(totalSeconds / 60.0 / count) : 0;
-        return new FeedStats(count, totalMinutes, averageInMinutes);
+        
+        // Calculate cumulative time across all feeds for this baby
+        List<Feed> allFeeds = feedRepositoryPort.findAllByBabyId(babyId);
+        long cumulativeSeconds = allFeeds.stream().mapToLong(Feed::totalDurationInSeconds).sum();
+        long cumulativeMinutes = Math.round(cumulativeSeconds / 60.0);
+        
+        return new FeedStats(count, totalMinutes, averageInMinutes, cumulativeMinutes);
     }
 
     @Override

@@ -18,6 +18,10 @@
       <div class="stat-value">{stats?.averageInMinutes ?? 0}</div>
       <div class="stat-label">min / tétée (moy.)</div>
     </div>
+    <div class="stat-card">
+      <div class="stat-value">{stats?.cumulativeDurationInMinutes ?? 0}</div>
+      <div class="stat-label">minutes total (all)</div>
+    </div>
   </div>
 </div>
 

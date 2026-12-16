@@ -67,9 +67,10 @@
     flattenEntries(monthFeeds.filter((f) => dayKey(new Date(f.startTime)) === selectedDayKey))
   );
 
-  onMount(() => {
-    weekSection.scrollIntoView({ behavior: "instant" as ScrollBehavior });
-  });
+  // Removed automatic scroll to week section for better screenshot support
+  // onMount(() => {
+  //   weekSection.scrollIntoView({ behavior: "instant" as ScrollBehavior });
+  // });
 </script>
 
 <div class="scroll-container" bind:this={scrollContainer}>
